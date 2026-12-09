@@ -1,0 +1,1692 @@
+{
+ "raw_audit": {
+  "rows": 38876,
+  "start": "2024-05-01 00:00:00+00:00",
+  "end": "2024-05-27 23:55:00+00:00",
+  "sampling_seconds (unique)": [
+   60.0
+  ],
+  "duplicated timestamps": 0,
+  "monotonic increasing": true,
+  "missing values": 0,
+  "negative values": 0,
+  "max |V_derived - mV/1000| (P1,P2)": 5.000000136146099e-10,
+  "max |A_derived - mA/1000| (P1,P2)": 5.000000413701855e-10,
+  "max |P - V*I| (P1,P2)": 4.6887489446589825e-09,
+  "max |Total - P1 - P2|": 1.0000005268295808e-09,
+  "share of minutes with zero power (eclipse)": 0.4998713859450561,
+  "zero-current but V>1 V (inconsistent)": 0,
+  "current>0 but V<1 V (inconsistent)": 0
+ },
+ "orbit": {
+  "orbits": 432,
+  "period_min_median": 90.0,
+  "period_range": [
+   89,
+   91
+  ],
+  "sunlit_run_median": 45.0,
+  "sunlit_run_range": [
+   44,
+   46
+  ],
+  "eclipse_run_median_(interior)": 45.0,
+  "sunlit_current_gt0_equals_power_gt0": true
+ },
+ "sunlit": {
+  "mean": 4.4285348022316,
+  "sd": 0.31644350627031687,
+  "cv": 0.07145557625760479,
+  "p1_mean": 2.4040138914606803,
+  "p2_mean": 2.024520910765777
+ },
+ "sw_audit": {
+  "rows in sheet": 8641,
+  "rows WITHOUT timestamp": 868,
+  "first/last timestamp": [
+   "2024-05-01 00:00:00+00:00",
+   "2024-05-27 23:55:00+00:00"
+  ],
+  "timestamp steps (min)": {
+   "5.0": 7770,
+   "15.0": 1,
+   "10.0": 1
+  },
+  "duplicated timestamps": 0,
+  "GOES rows expected for 27 d @5min": 7776,
+  "GOES rows present": 7773,
+  "columns 100 % sentinel (E8,E4)": [
+   "E8",
+   "E4"
+  ],
+  "rows of OMNI-type columns": 8641,
+  "AL values < -999 (legitimate substorm values, NOT sentinels)": 122,
+  "AL values exactly equal to a sentinel": 0
+ },
+ "alignment_evidence": {
+  "event": [
+   "SW-speed jump (shock at L1) \u2013 ref \u224816:36",
+   "SYM-H sudden commencement jump \u2013 ref \u224817:05",
+   "SYM-H minimum (5-min) \u2013 ref \u224802:14 on 11 May"
+  ],
+  "sheet `time` column": [
+   "2024-05-10 16:55:00+00:00",
+   "2024-05-10 17:20:00+00:00",
+   "2024-05-11 02:30:00+00:00"
+  ],
+  "positional grid (start + 5 min \u00d7 row)": [
+   "2024-05-10 16:40:00+00:00",
+   "2024-05-10 17:05:00+00:00",
+   "2024-05-11 02:15:00+00:00"
+  ]
+ },
+ "clean": {
+  "sw_rows_raw": 8641,
+  "sw_rows_clean": 7776,
+  "sentinels_raw": 16156,
+  "df_shape": [
+   38876,
+   28
+  ]
+ },
+ "acf": {
+  "lag1": 0.012316922776630258,
+  "band": 0.01405641055071791,
+  "n_outside": 2
+ },
+ "skew": {
+  "raw_mean_abs": 5.86026919708818,
+  "log_mean_abs": 0.9507756688373117
+ },
+ "features": {
+  "n_total": 76,
+  "groups": {
+   "ORB": 10,
+   "PWR": 9,
+   "VI": 4,
+   "SW0": 24,
+   "SWLAG": 29
+  },
+  "rows": 35990
+ },
+ "redundancy": {
+  "sw_features": 53,
+  "kept": 40
+ },
+ "feature_sets": {
+  "A: ORB only": {
+   "n": 10,
+   "rmse": 0.37658118167156485,
+   "rmse_sun": 0.3167825067339358,
+   "time_s": 1.2728868449999027
+  },
+  "B: A + PWR": {
+   "n": 19,
+   "rmse": 0.3894984152346128,
+   "rmse_sun": 0.32082904192929107,
+   "time_s": 1.2854471319999448
+  },
+  "C: B + VI": {
+   "n": 23,
+   "rmse": 0.3886475903299855,
+   "rmse_sun": 0.3211644835959688,
+   "time_s": 1.2858162720001474
+  },
+  "D: C + SW now": {
+   "n": 47,
+   "rmse": 0.3971619391751344,
+   "rmse_sun": 0.3232058339790147,
+   "time_s": 2.047446716999957
+  },
+  "E: D + SW lags (all)": {
+   "n": 76,
+   "rmse": 0.39908924324449424,
+   "rmse_sun": 0.32289275121542643,
+   "time_s": 3.153237033999858
+  },
+  "F: ORB + SW (no power history)": {
+   "n": 63,
+   "rmse": 0.3952371462611606,
+   "rmse_sun": 0.3222688580766665,
+   "time_s": 2.489066309000009
+  },
+  "G: ORB + non-redundant SW only": {
+   "n": 50,
+   "rmse": 0.39803308598588727,
+   "rmse_sun": 0.3233613514470733,
+   "time_s": 1.9662574699998459
+  }
+ },
+ "selection": [
+  {
+   "method": "no features (train mean)",
+   "n selected": 0,
+   "time (s)": 0.0,
+   "sunlit CV RMSE (W)": 0.31458
+  },
+  {
+   "method": "all 66 non-orbital features",
+   "n selected": 66,
+   "time (s)": 0.0,
+   "sunlit CV RMSE (W)": 0.40393
+  },
+  {
+   "method": "MI filter (top 10)",
+   "n selected": 10,
+   "time (s)": 1.37312,
+   "sunlit CV RMSE (W)": 0.325
+  },
+  {
+   "method": "Lasso (non-zero coef)",
+   "n selected": 0,
+   "time (s)": 0.15253,
+   "sunlit CV RMSE (W)": 0.31458
+  },
+  {
+   "method": "Permutation importance (>0)",
+   "n selected": 10,
+   "time (s)": 0.75286,
+   "sunlit CV RMSE (W)": 0.31572
+  },
+  {
+   "method": "Greedy forward (Ridge)",
+   "n selected": 0,
+   "time (s)": 3.69238,
+   "sunlit CV RMSE (W)": 0.31458
+  }
+ ],
+ "complexity": {
+  "slope": 0.521283569423204,
+  "rows": [
+   {
+    "n rows": 38876,
+    "feature build time (s)": 0.1204,
+    "peak memory (MB)": 22.8865
+   },
+   {
+    "n rows": 77752,
+    "feature build time (s)": 0.1824,
+    "peak memory (MB)": 45.6202
+   },
+   {
+    "n rows": 155504,
+    "feature build time (s)": 0.2308,
+    "peak memory (MB)": 91.1047
+   },
+   {
+    "n rows": 311008,
+    "feature build time (s)": 0.3714,
+    "peak memory (MB)": 182.0747
+   }
+  ]
+ },
+ "tuning": [
+  {
+   "model": "HGB",
+   "config": "iter100-leaf7",
+   "CV RMSE": 0.40506,
+   "CV RMSE sd": 0.01092,
+   "sunlit RMSE": 0.32168,
+   "time (s)": 1.66495
+  },
+  {
+   "model": "HGB",
+   "config": "iter100-leaf15",
+   "CV RMSE": 0.39892,
+   "CV RMSE sd": 0.01587,
+   "sunlit RMSE": 0.32066,
+   "time (s)": 2.28027
+  },
+  {
+   "model": "HGB",
+   "config": "iter300-leaf7",
+   "CV RMSE": 0.40649,
+   "CV RMSE sd": 0.01269,
+   "sunlit RMSE": 0.32531,
+   "time (s)": 2.57457
+  },
+  {
+   "model": "HGB",
+   "config": "iter300-leaf15",
+   "CV RMSE": 0.40165,
+   "CV RMSE sd": 0.01689,
+   "sunlit RMSE": 0.32618,
+   "time (s)": 3.61601
+  },
+  {
+   "model": "RF",
+   "config": "minleaf10",
+   "CV RMSE": 0.40485,
+   "CV RMSE sd": 0.01869,
+   "sunlit RMSE": 0.32429,
+   "time (s)": 23.65398
+  },
+  {
+   "model": "RF",
+   "config": "minleaf50",
+   "CV RMSE": 0.43682,
+   "CV RMSE sd": 0.0036,
+   "sunlit RMSE": 0.32497,
+   "time (s)": 16.62041
+  },
+  {
+   "model": "MLP",
+   "config": "hidden(32,)",
+   "CV RMSE": 0.77912,
+   "CV RMSE sd": 0.2377,
+   "sunlit RMSE": 0.75987,
+   "time (s)": 4.136
+  },
+  {
+   "model": "MLP",
+   "config": "hidden(64, 32)",
+   "CV RMSE": 0.61651,
+   "CV RMSE sd": 0.18756,
+   "sunlit RMSE": 0.61289,
+   "time (s)": 9.81284
+  },
+  {
+   "model": "Ridge",
+   "config": "alpha1.0",
+   "CV RMSE": 0.51341,
+   "CV RMSE sd": 0.03257,
+   "sunlit RMSE": 0.40501,
+   "time (s)": 0.24019
+  },
+  {
+   "model": "Ridge",
+   "config": "alpha100.0",
+   "CV RMSE": 0.50451,
+   "CV RMSE sd": 0.02228,
+   "sunlit RMSE": 0.38269,
+   "time (s)": 0.26332
+  }
+ ],
+ "best_cfg": {
+  "HGB": "iter100-leaf15",
+  "RF": "minleaf10",
+  "MLP": "hidden(64, 32)",
+  "Ridge": "alpha100.0"
+ },
+ "perf_test": [
+  {
+   "model": "Persistence",
+   "CV RMSE": 0.72854,
+   "TEST RMSE": 0.73312,
+   "TEST MAE": 0.27222,
+   "TEST R\u00b2": 0.89138,
+   "TEST RMSE sunlit": 0.44614,
+   "RMSE edge": 3.14918,
+   "RMSE interior": 0.31563,
+   "fit (s)": 0.00081,
+   "predict \u00b5s/sample": 0.11325
+  },
+  {
+   "model": "Reference (orbit-phase rule)",
+   "CV RMSE": 0.49158,
+   "TEST RMSE": 0.53699,
+   "TEST MAE": 0.17935,
+   "TEST R\u00b2": 0.94172,
+   "TEST RMSE sunlit": 0.3173,
+   "RMSE edge": 2.3208,
+   "RMSE interior": 0.22448,
+   "fit (s)": 0.00132,
+   "predict \u00b5s/sample": 0.14002
+  },
+  {
+   "model": "Ridge (linear ARX)",
+   "CV RMSE": 0.50451,
+   "TEST RMSE": 0.51204,
+   "TEST MAE": 0.2429,
+   "TEST R\u00b2": 0.94701,
+   "TEST RMSE sunlit": 0.37453,
+   "RMSE edge": 2.07355,
+   "RMSE interior": 0.27152,
+   "fit (s)": 0.05918,
+   "predict \u00b5s/sample": 1.20489
+  },
+  {
+   "model": "Random Forest",
+   "CV RMSE": 0.40485,
+   "TEST RMSE": 0.38988,
+   "TEST MAE": 0.17242,
+   "TEST R\u00b2": 0.96928,
+   "TEST RMSE sunlit": 0.31973,
+   "RMSE edge": 1.51659,
+   "RMSE interior": 0.22746,
+   "fit (s)": 10.68882,
+   "predict \u00b5s/sample": 6.46052
+  },
+  {
+   "model": "HistGradientBoosting",
+   "CV RMSE": 0.39892,
+   "TEST RMSE": 0.38662,
+   "TEST MAE": 0.17817,
+   "TEST R\u00b2": 0.96979,
+   "TEST RMSE sunlit": 0.31903,
+   "RMSE edge": 1.49268,
+   "RMSE interior": 0.22902,
+   "fit (s)": 0.45173,
+   "predict \u00b5s/sample": 1.98752
+  },
+  {
+   "model": "MLP",
+   "CV RMSE": 0.61651,
+   "TEST RMSE": 0.46523,
+   "TEST MAE": 0.22961,
+   "TEST R\u00b2": 0.95626,
+   "TEST RMSE sunlit": 0.36231,
+   "RMSE edge": 1.83334,
+   "RMSE interior": 0.2639,
+   "fit (s)": 3.59348,
+   "predict \u00b5s/sample": 1.66143
+  },
+  {
+   "model": "HGB without space weather",
+   "CV RMSE": 0.39907,
+   "TEST RMSE": 0.38665,
+   "TEST MAE": 0.17729,
+   "TEST R\u00b2": 0.96979,
+   "TEST RMSE sunlit": 0.31907,
+   "RMSE edge": 1.49275,
+   "RMSE interior": 0.22904,
+   "fit (s)": 0.2851,
+   "predict \u00b5s/sample": 2.13267
+  },
+  {
+   "model": "MLP (orbit features only)",
+   "CV RMSE": 0.40344,
+   "TEST RMSE": 0.38414,
+   "TEST MAE": 0.17954,
+   "TEST R\u00b2": 0.97018,
+   "TEST RMSE sunlit": 0.32414,
+   "RMSE edge": 1.47416,
+   "RMSE interior": 0.23024,
+   "fit (s)": 2.03934,
+   "predict \u00b5s/sample": 1.16973
+  },
+  {
+   "model": "HGB (orbit features only)",
+   "CV RMSE": 0.39488,
+   "TEST RMSE": 0.38066,
+   "TEST MAE": 0.17563,
+   "TEST R\u00b2": 0.97072,
+   "TEST RMSE sunlit": 0.31806,
+   "RMSE edge": 1.46119,
+   "RMSE interior": 0.22803,
+   "fit (s)": 0.19858,
+   "predict \u00b5s/sample": 1.99285
+  }
+ ],
+ "horizon": [
+  {
+   "h (min)": 1,
+   "model": "Persistence",
+   "TEST RMSE": 0.73312,
+   "sunlit RMSE": 0.79393
+  },
+  {
+   "h (min)": 1,
+   "model": "Reference (orbit-phase rule)",
+   "TEST RMSE": 0.53699,
+   "sunlit RMSE": 0.58705
+  },
+  {
+   "h (min)": 1,
+   "model": "HistGradientBoosting",
+   "TEST RMSE": 0.38662,
+   "sunlit RMSE": 0.45133
+  },
+  {
+   "h (min)": 15,
+   "model": "Persistence",
+   "TEST RMSE": 2.57453,
+   "sunlit RMSE": 2.58538
+  },
+  {
+   "h (min)": 15,
+   "model": "Reference (orbit-phase rule)",
+   "TEST RMSE": 0.53706,
+   "sunlit RMSE": 0.58705
+  },
+  {
+   "h (min)": 15,
+   "model": "HistGradientBoosting",
+   "TEST RMSE": 0.38882,
+   "sunlit RMSE": 0.44918
+  },
+  {
+   "h (min)": 45,
+   "model": "Persistence",
+   "TEST RMSE": 4.41304,
+   "sunlit RMSE": 4.41217
+  },
+  {
+   "h (min)": 45,
+   "model": "Reference (orbit-phase rule)",
+   "TEST RMSE": 0.56179,
+   "sunlit RMSE": 0.66149
+  },
+  {
+   "h (min)": 45,
+   "model": "HistGradientBoosting",
+   "TEST RMSE": 0.39294,
+   "sunlit RMSE": 0.4475
+  }
+ ],
+ "energy": [
+  {
+   "index": "Persistence",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.04184,
+   "bias (Wh/orbit)": -0.00096
+  },
+  {
+   "index": "Reference (orbit-phase rule)",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.04869,
+   "bias (Wh/orbit)": -0.00038
+  },
+  {
+   "index": "Ridge (linear ARX)",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.05164,
+   "bias (Wh/orbit)": 0.02089
+  },
+  {
+   "index": "Random Forest",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.05126,
+   "bias (Wh/orbit)": 0.00919
+  },
+  {
+   "index": "HistGradientBoosting",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.05047,
+   "bias (Wh/orbit)": 0.00385
+  },
+  {
+   "index": "MLP",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.10328,
+   "bias (Wh/orbit)": 0.01411
+  },
+  {
+   "index": "HGB without space weather",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.04912,
+   "bias (Wh/orbit)": 0.00121
+  },
+  {
+   "index": "MLP (orbit features only)",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.06163,
+   "bias (Wh/orbit)": 0.01211
+  },
+  {
+   "index": "HGB (orbit features only)",
+   "mean orbit energy (Wh)": 3.32196,
+   "MAE (Wh/orbit)": 0.0481,
+   "bias (Wh/orbit)": 0.00061
+  }
+ ],
+ "conditions_model": [
+  {
+   "condition": "quiet (SYM-H>-30)",
+   "model": "Reference",
+   "n sunlit min": 5156,
+   "RMSE sunlit (W)": 0.31416,
+   "bias (W)": -0.00566
+  },
+  {
+   "condition": "quiet (SYM-H>-30)",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 5156,
+   "RMSE sunlit (W)": 0.32051,
+   "bias (W)": 0.01958
+  },
+  {
+   "condition": "quiet (SYM-H>-30)",
+   "model": "MLP",
+   "n sunlit min": 5156,
+   "RMSE sunlit (W)": 0.56104,
+   "bias (W)": -0.05489
+  },
+  {
+   "condition": "disturbed (-100\u2026-30)",
+   "model": "Reference",
+   "n sunlit min": 4892,
+   "RMSE sunlit (W)": 0.3159,
+   "bias (W)": 0.00614
+  },
+  {
+   "condition": "disturbed (-100\u2026-30)",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 4892,
+   "RMSE sunlit (W)": 0.31932,
+   "bias (W)": 0.01575
+  },
+  {
+   "condition": "disturbed (-100\u2026-30)",
+   "model": "MLP",
+   "n sunlit min": 4892,
+   "RMSE sunlit (W)": 0.49306,
+   "bias (W)": 0.1656
+  },
+  {
+   "condition": "intense storm (<-100)",
+   "model": "Reference",
+   "n sunlit min": 1401,
+   "RMSE sunlit (W)": 0.31403,
+   "bias (W)": 0.00431
+  },
+  {
+   "condition": "intense storm (<-100)",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 1401,
+   "RMSE sunlit (W)": 0.32594,
+   "bias (W)": 0.04576
+  },
+  {
+   "condition": "intense storm (<-100)",
+   "model": "MLP",
+   "n sunlit min": 1401,
+   "RMSE sunlit (W)": 1.2438,
+   "bias (W)": -0.01487
+  },
+  {
+   "condition": "substorm AE\u22651000",
+   "model": "Reference",
+   "n sunlit min": 763,
+   "RMSE sunlit (W)": 0.30699,
+   "bias (W)": 0.00634
+  },
+  {
+   "condition": "substorm AE\u22651000",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 763,
+   "RMSE sunlit (W)": 0.32002,
+   "bias (W)": 0.0506
+  },
+  {
+   "condition": "substorm AE\u22651000",
+   "model": "MLP",
+   "n sunlit min": 763,
+   "RMSE sunlit (W)": 1.0831,
+   "bias (W)": 0.37774
+  },
+  {
+   "condition": "proton event P10\u226510",
+   "model": "Reference",
+   "n sunlit min": 3481,
+   "RMSE sunlit (W)": 0.31434,
+   "bias (W)": 0.00449
+  },
+  {
+   "condition": "proton event P10\u226510",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 3481,
+   "RMSE sunlit (W)": 0.321,
+   "bias (W)": 0.03416
+  },
+  {
+   "condition": "proton event P10\u226510",
+   "model": "MLP",
+   "n sunlit min": 3481,
+   "RMSE sunlit (W)": 0.81939,
+   "bias (W)": 0.15579
+  },
+  {
+   "condition": "fast wind \u2265600 km/s",
+   "model": "Reference",
+   "n sunlit min": 2057,
+   "RMSE sunlit (W)": 0.31236,
+   "bias (W)": 0.00338
+  },
+  {
+   "condition": "fast wind \u2265600 km/s",
+   "model": "HistGradientBoosting",
+   "n sunlit min": 2057,
+   "RMSE sunlit (W)": 0.32496,
+   "bias (W)": 0.03997
+  },
+  {
+   "condition": "fast wind \u2265600 km/s",
+   "model": "MLP",
+   "n sunlit min": 2057,
+   "RMSE sunlit (W)": 1.08792,
+   "bias (W)": 0.02801
+  }
+ ],
+ "stats_pairs": [
+  {
+   "A (first)": "Reference (orbit-phase rule)",
+   "B (second)": "HistGradientBoosting",
+   "RMSE A": 0.536985,
+   "RMSE B": 0.386624,
+   "\u0394RMSE = A\u2212B (W)": 0.150362,
+   "95% CI low": 0.116742,
+   "95% CI high": 0.184968,
+   "rel. improvement of B (%)": 28.00111,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "Reference (orbit-phase rule)",
+   "B (second)": "Random Forest",
+   "RMSE A": 0.536985,
+   "RMSE B": 0.38988,
+   "\u0394RMSE = A\u2212B (W)": 0.147106,
+   "95% CI low": 0.115332,
+   "95% CI high": 0.178766,
+   "rel. improvement of B (%)": 27.394738,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "Reference (orbit-phase rule)",
+   "B (second)": "MLP",
+   "RMSE A": 0.536985,
+   "RMSE B": 0.465225,
+   "\u0394RMSE = A\u2212B (W)": 0.07176,
+   "95% CI low": 0.036793,
+   "95% CI high": 0.10709,
+   "rel. improvement of B (%)": 13.363468,
+   "DM p": 1.3e-05,
+   "Wilcoxon p (orbit MSE)": 0.016695,
+   "DM p (Holm)": 6.5e-05,
+   "Wilcoxon p (Holm)": 0.083477,
+   "statistically sig. (\u03b1=.05)": false,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "Reference (orbit-phase rule)",
+   "B (second)": "Ridge (linear ARX)",
+   "RMSE A": 0.536985,
+   "RMSE B": 0.512044,
+   "\u0394RMSE = A\u2212B (W)": 0.024941,
+   "95% CI low": -0.005039,
+   "95% CI high": 0.054743,
+   "rel. improvement of B (%)": 4.644712,
+   "DM p": 0.080507,
+   "Wilcoxon p (orbit MSE)": 0.385324,
+   "DM p (Holm)": 0.322029,
+   "Wilcoxon p (Holm)": 1.0,
+   "statistically sig. (\u03b1=.05)": false,
+   "practically sig. (CI excl. 0 & \u22655 %)": false
+  },
+  {
+   "A (first)": "Persistence",
+   "B (second)": "Reference (orbit-phase rule)",
+   "RMSE A": 0.733124,
+   "RMSE B": 0.536985,
+   "\u0394RMSE = A\u2212B (W)": 0.196138,
+   "95% CI low": 0.148667,
+   "95% CI high": 0.24146,
+   "rel. improvement of B (%)": 26.753782,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "HistGradientBoosting",
+   "B (second)": "Random Forest",
+   "RMSE A": 0.386624,
+   "RMSE B": 0.38988,
+   "\u0394RMSE = A\u2212B (W)": -0.003256,
+   "95% CI low": -0.010823,
+   "95% CI high": 0.003963,
+   "rel. improvement of B (%)": -0.842196,
+   "DM p": 0.353646,
+   "Wilcoxon p (orbit MSE)": 0.313829,
+   "DM p (Holm)": 0.707292,
+   "Wilcoxon p (Holm)": 1.0,
+   "statistically sig. (\u03b1=.05)": false,
+   "practically sig. (CI excl. 0 & \u22655 %)": false
+  },
+  {
+   "A (first)": "HistGradientBoosting",
+   "B (second)": "MLP",
+   "RMSE A": 0.386624,
+   "RMSE B": 0.465225,
+   "\u0394RMSE = A\u2212B (W)": -0.078602,
+   "95% CI low": -0.092847,
+   "95% CI high": -0.063616,
+   "rel. improvement of B (%)": -20.330372,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "Random Forest",
+   "B (second)": "MLP",
+   "RMSE A": 0.38988,
+   "RMSE B": 0.465225,
+   "\u0394RMSE = A\u2212B (W)": -0.075346,
+   "95% CI low": -0.089031,
+   "95% CI high": -0.061085,
+   "rel. improvement of B (%)": -19.325418,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "MLP",
+   "B (second)": "MLP (orbit features only)",
+   "RMSE A": 0.465225,
+   "RMSE B": 0.384142,
+   "\u0394RMSE = A\u2212B (W)": 0.081084,
+   "95% CI low": 0.067242,
+   "95% CI high": 0.095417,
+   "rel. improvement of B (%)": 17.428952,
+   "DM p": 0.0,
+   "Wilcoxon p (orbit MSE)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "statistically sig. (\u03b1=.05)": true,
+   "practically sig. (CI excl. 0 & \u22655 %)": true
+  },
+  {
+   "A (first)": "HistGradientBoosting",
+   "B (second)": "HGB (orbit features only)",
+   "RMSE A": 0.386624,
+   "RMSE B": 0.380656,
+   "\u0394RMSE = A\u2212B (W)": 0.005967,
+   "95% CI low": -0.002414,
+   "95% CI high": 0.014297,
+   "rel. improvement of B (%)": 1.543416,
+   "DM p": 0.142271,
+   "Wilcoxon p (orbit MSE)": 0.304701,
+   "DM p (Holm)": 0.426813,
+   "Wilcoxon p (Holm)": 1.0,
+   "statistically sig. (\u03b1=.05)": false,
+   "practically sig. (CI excl. 0 & \u22655 %)": false
+  },
+  {
+   "A (first)": "HGB without space weather",
+   "B (second)": "HistGradientBoosting",
+   "RMSE A": 0.386647,
+   "RMSE B": 0.386624,
+   "\u0394RMSE = A\u2212B (W)": 2.3e-05,
+   "95% CI low": -0.004478,
+   "95% CI high": 0.004368,
+   "rel. improvement of B (%)": 0.005997,
+   "DM p": 0.991778,
+   "Wilcoxon p (orbit MSE)": 0.617911,
+   "DM p (Holm)": 0.991778,
+   "Wilcoxon p (Holm)": 1.0,
+   "statistically sig. (\u03b1=.05)": false,
+   "practically sig. (CI excl. 0 & \u22655 %)": false
+  }
+ ],
+ "friedman": {
+  "chi2": 131.99,
+  "p": 1.461430134678017e-27
+ },
+ "rmse_ci": {
+  "Persistence": [
+   0.7073760711699543,
+   0.7570343139806613
+  ],
+  "Reference (orbit-phase rule)": [
+   0.5030654733979604,
+   0.568414715398469
+  ],
+  "Ridge (linear ARX)": [
+   0.48937377677557203,
+   0.5337776577244001
+  ],
+  "Random Forest": [
+   0.37314280525214155,
+   0.4062012204425181
+  ],
+  "HistGradientBoosting": [
+   0.3674089520997306,
+   0.40526451570817135
+  ],
+  "MLP": [
+   0.4433139597259843,
+   0.4871224945392444
+  ]
+ },
+ "regimes": [
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Total P",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.004966,
+   "\u0394 %": 0.112176,
+   "CI95 low %": -0.106975,
+   "CI95 high %": 0.331328,
+   "Cohen d": 0.015667,
+   "p (Mann-Whitney)": 0.364273,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel1 P",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001789,
+   "\u0394 %": 0.07445,
+   "CI95 low %": -0.236084,
+   "CI95 high %": 0.384984,
+   "Cohen d": 0.007346,
+   "p (Mann-Whitney)": 0.743394,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel2 P",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.003177,
+   "\u0394 %": 0.156976,
+   "CI95 low %": -0.15153,
+   "CI95 high %": 0.465482,
+   "Cohen d": 0.015566,
+   "p (Mann-Whitney)": 0.402468,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel1 V",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.003904,
+   "\u0394 %": 0.048811,
+   "CI95 low %": 0.010389,
+   "CI95 high %": 0.087234,
+   "Cohen d": 0.038901,
+   "p (Mann-Whitney)": 0.013689,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 0.479098,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel1 I",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 7.4e-05,
+   "\u0394 %": 0.024513,
+   "CI95 low %": -0.283159,
+   "CI95 high %": 0.332186,
+   "Cohen d": 0.002441,
+   "p (Mann-Whitney)": 0.933974,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel2 V",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.002696,
+   "\u0394 %": 0.03329,
+   "CI95 low %": -0.004514,
+   "CI95 high %": 0.071094,
+   "Cohen d": 0.026988,
+   "p (Mann-Whitney)": 0.101271,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "disturbed (\u2212100<SYM-H\u2264\u221230)",
+   "metric": "Panel2 I",
+   "n regime (min)": 6726,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000302,
+   "\u0394 %": 0.120664,
+   "CI95 low %": -0.18467,
+   "CI95 high %": 0.425998,
+   "Cohen d": 0.012085,
+   "p (Mann-Whitney)": 0.540059,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Total P",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000758,
+   "\u0394 %": 0.01712,
+   "CI95 low %": -0.371726,
+   "CI95 high %": 0.405967,
+   "Cohen d": 0.0024,
+   "p (Mann-Whitney)": 0.965541,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel1 P",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.002333,
+   "\u0394 %": 0.097067,
+   "CI95 low %": -0.455144,
+   "CI95 high %": 0.649278,
+   "Cohen d": 0.009614,
+   "p (Mann-Whitney)": 0.980517,
+   "TOST p": 0.000682,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel2 P",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.001575,
+   "\u0394 %": -0.077817,
+   "CI95 low %": -0.630332,
+   "CI95 high %": 0.474698,
+   "Cohen d": -0.007698,
+   "p (Mann-Whitney)": 0.833416,
+   "TOST p": 0.000541,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel1 V",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.006563,
+   "\u0394 %": 0.082049,
+   "CI95 low %": 0.014002,
+   "CI95 high %": 0.150097,
+   "Cohen d": 0.065737,
+   "p (Mann-Whitney)": 0.025685,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 0.847595,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel1 I",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": 4.4e-05,
+   "\u0394 %": 0.014674,
+   "CI95 low %": -0.532933,
+   "CI95 high %": 0.56228,
+   "Cohen d": 0.001465,
+   "p (Mann-Whitney)": 0.689371,
+   "TOST p": 0.000214,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel2 V",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000505,
+   "\u0394 %": 0.006238,
+   "CI95 low %": -0.060857,
+   "CI95 high %": 0.073333,
+   "Cohen d": 0.005084,
+   "p (Mann-Whitney)": 0.867049,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "intense storm (SYM-H\u2264\u2212100)",
+   "metric": "Panel2 I",
+   "n regime (min)": 1467,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.000214,
+   "\u0394 %": -0.085674,
+   "CI95 low %": -0.632346,
+   "CI95 high %": 0.460997,
+   "Cohen d": -0.008557,
+   "p (Mann-Whitney)": 0.881542,
+   "TOST p": 0.000528,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Total P",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001284,
+   "\u0394 %": 0.029001,
+   "CI95 low %": -0.445709,
+   "CI95 high %": 0.503711,
+   "Cohen d": 0.004099,
+   "p (Mann-Whitney)": 0.766036,
+   "TOST p": 3.2e-05,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel1 P",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.007929,
+   "\u0394 %": 0.329931,
+   "CI95 low %": -0.346002,
+   "CI95 high %": 1.005864,
+   "Cohen d": 0.032913,
+   "p (Mann-Whitney)": 0.358042,
+   "TOST p": 0.026009,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel2 P",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.006645,
+   "\u0394 %": -0.328354,
+   "CI95 low %": -1.012133,
+   "CI95 high %": 0.355425,
+   "Cohen d": -0.032523,
+   "p (Mann-Whitney)": 0.343952,
+   "TOST p": 0.027099,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel1 V",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001482,
+   "\u0394 %": 0.018525,
+   "CI95 low %": -0.06326,
+   "CI95 high %": 0.10031,
+   "Cohen d": 0.015091,
+   "p (Mann-Whitney)": 0.666112,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel1 I",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000954,
+   "\u0394 %": 0.317533,
+   "CI95 low %": -0.357398,
+   "CI95 high %": 0.992464,
+   "Cohen d": 0.031822,
+   "p (Mann-Whitney)": 0.414733,
+   "TOST p": 0.02375,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel2 V",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.007296,
+   "\u0394 %": 0.09008,
+   "CI95 low %": 0.008238,
+   "CI95 high %": 0.171922,
+   "Cohen d": 0.074085,
+   "p (Mann-Whitney)": 0.029336,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 0.938762,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "substorm (AE\u22651000)",
+   "metric": "Panel2 I",
+   "n regime (min)": 910,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.001056,
+   "\u0394 %": -0.422675,
+   "CI95 low %": -1.096968,
+   "CI95 high %": 0.251619,
+   "Cohen d": -0.042343,
+   "p (Mann-Whitney)": 0.256809,
+   "TOST p": 0.046624,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Total P",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001902,
+   "\u0394 %": 0.04296,
+   "CI95 low %": -0.225274,
+   "CI95 high %": 0.311194,
+   "Cohen d": 0.006025,
+   "p (Mann-Whitney)": 0.728049,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel1 P",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001675,
+   "\u0394 %": 0.069692,
+   "CI95 low %": -0.310437,
+   "CI95 high %": 0.44982,
+   "Cohen d": 0.00691,
+   "p (Mann-Whitney)": 0.978003,
+   "TOST p": 1e-06,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel2 P",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000227,
+   "\u0394 %": 0.011216,
+   "CI95 low %": -0.370398,
+   "CI95 high %": 0.392831,
+   "Cohen d": 0.001109,
+   "p (Mann-Whitney)": 0.879752,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel1 V",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.003856,
+   "\u0394 %": 0.048204,
+   "CI95 low %": 0.001138,
+   "CI95 high %": 0.09527,
+   "Cohen d": 0.03857,
+   "p (Mann-Whitney)": 0.061382,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel1 I",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 6.7e-05,
+   "\u0394 %": 0.022305,
+   "CI95 low %": -0.354941,
+   "CI95 high %": 0.399551,
+   "Cohen d": 0.002229,
+   "p (Mann-Whitney)": 0.800655,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel2 V",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.001713,
+   "\u0394 %": 0.021147,
+   "CI95 low %": -0.025491,
+   "CI95 high %": 0.067784,
+   "Cohen d": 0.017142,
+   "p (Mann-Whitney)": 0.453148,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "proton event (P10\u226510)",
+   "metric": "Panel2 I",
+   "n regime (min)": 3641,
+   "n ref (min)": 10506,
+   "\u0394 mean": -3.2e-05,
+   "\u0394 %": -0.012856,
+   "CI95 low %": -0.390386,
+   "CI95 high %": 0.364674,
+   "Cohen d": -0.001283,
+   "p (Mann-Whitney)": 0.945716,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Total P",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.002771,
+   "\u0394 %": 0.062602,
+   "CI95 low %": -0.265283,
+   "CI95 high %": 0.390487,
+   "Cohen d": 0.008809,
+   "p (Mann-Whitney)": 0.80673,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel1 P",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.004048,
+   "\u0394 %": 0.168436,
+   "CI95 low %": -0.301919,
+   "CI95 high %": 0.638791,
+   "Cohen d": 0.016644,
+   "p (Mann-Whitney)": 0.865009,
+   "TOST p": 0.000267,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel2 P",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.001277,
+   "\u0394 %": -0.063076,
+   "CI95 low %": -0.531103,
+   "CI95 high %": 0.40495,
+   "Cohen d": -0.006247,
+   "p (Mann-Whitney)": 0.790821,
+   "TOST p": 4.4e-05,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel1 V",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.005691,
+   "\u0394 %": 0.071152,
+   "CI95 low %": 0.013554,
+   "CI95 high %": 0.12875,
+   "Cohen d": 0.057103,
+   "p (Mann-Whitney)": 0.021036,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 0.715232,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel1 I",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.000286,
+   "\u0394 %": 0.095304,
+   "CI95 low %": -0.370396,
+   "CI95 high %": 0.561004,
+   "Cohen d": 0.009505,
+   "p (Mann-Whitney)": 0.870541,
+   "TOST p": 7.1e-05,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel2 V",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": 0.002603,
+   "\u0394 %": 0.032145,
+   "CI95 low %": -0.024532,
+   "CI95 high %": 0.088822,
+   "Cohen d": 0.02627,
+   "p (Mann-Whitney)": 0.376099,
+   "TOST p": 0.0,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  },
+  {
+   "regime": "fast wind (\u2265600 km/s)",
+   "metric": "Panel2 I",
+   "n regime (min)": 2153,
+   "n ref (min)": 10506,
+   "\u0394 mean": -0.000242,
+   "\u0394 %": -0.096937,
+   "CI95 low %": -0.559965,
+   "CI95 high %": 0.366091,
+   "Cohen d": -0.009694,
+   "p (Mann-Whitney)": 0.760905,
+   "TOST p": 6.7e-05,
+   "p Holm (35 tests)": 1.0,
+   "significant (Holm \u03b1=.05)": false,
+   "equivalent within \u00b11 % (TOST p<.05)": true
+  }
+ ],
+ "mde": {
+  "W": 0.02469418115291826,
+  "pct": 0.5576120922267321,
+  "n_storm_min": 1467,
+  "n_ref_min": 10506
+ },
+ "lag_perm": {
+  "tot": {
+   "max_abs_rho": 0.1653812559583531,
+   "signed_rho": 0.1653812559583531,
+   "argmax": "('AE_max', 11)",
+   "perm_p": 0.042,
+   "perm_p_bonf3": 0.126,
+   "effect_pct_per_SD": 0.11238508643376438,
+   "null95": 0.16175552562937356,
+   "n_eff": 408
+  },
+  "p1": {
+   "max_abs_rho": 0.10066867977649839,
+   "signed_rho": 0.10066867977649839,
+   "argmax": "('AE_max', 11)",
+   "perm_p": 0.7385,
+   "perm_p_bonf3": 1.0,
+   "effect_pct_per_SD": 0.09136225177024114,
+   "null95": 0.1623440050408421,
+   "n_eff": 408
+  },
+  "p2": {
+   "max_abs_rho": 0.16086782619155188,
+   "signed_rho": -0.16086782619155188,
+   "argmax": "('SYMH_min', 14)",
+   "perm_p": 0.0575,
+   "perm_p_bonf3": 0.17250000000000001,
+   "effect_pct_per_SD": -0.16700024511585673,
+   "null95": 0.1635955342813132,
+   "n_eff": 408
+  }
+ },
+ "ccf5": {
+  "N": 4192,
+  "band": 0.030272301097545556,
+  "max_abs": 0.04756090184801463,
+  "n_outside": 9,
+  "n_total": 485
+ },
+ "ccf_storm": {
+  "N": 370,
+  "band": 0.10189554800236712,
+  "max_abs": 0.09420553286176848,
+  "n_outside": 0,
+  "n_total": 185
+ },
+ "granger": [
+  {
+   "response": "tot",
+   "driver": "SYMH_min",
+   "min p over lags 1\u20136": 0.24715,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "tot",
+   "driver": "AE_max",
+   "min p over lags 1\u20136": 0.72419,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "tot",
+   "driver": "logP10_max",
+   "min p over lags 1\u20136": 0.76741,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p1",
+   "driver": "SYMH_min",
+   "min p over lags 1\u20136": 0.02057,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p1",
+   "driver": "AE_max",
+   "min p over lags 1\u20136": 0.35103,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p1",
+   "driver": "logP10_max",
+   "min p over lags 1\u20136": 0.48994,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p2",
+   "driver": "SYMH_min",
+   "min p over lags 1\u20136": 0.42488,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p2",
+   "driver": "AE_max",
+   "min p over lags 1\u20136": 0.30391,
+   "Bonferroni p": 1
+  },
+  {
+   "response": "p2",
+   "driver": "logP10_max",
+   "min p over lags 1\u20136": 0.27067,
+   "Bonferroni p": 1
+  }
+ ],
+ "trend": [
+  {
+   "index": "tot",
+   "slope %/day": 0.001808,
+   "CI low %/day": -0.010454,
+   "CI high %/day": 0.014071,
+   "p": 0.772066,
+   "slope %/decade of cum. fluence": 0.027606,
+   "CI low (fl)": -0.054531,
+   "CI high (fl)": 0.109742,
+   "p (fluence)": 0.509228
+  },
+  {
+   "index": "p1",
+   "slope %/day": -0.004278,
+   "CI low %/day": -0.021997,
+   "CI high %/day": 0.01344,
+   "p": 0.635316,
+   "slope %/decade of cum. fluence": -0.020791,
+   "CI low (fl)": -0.139536,
+   "CI high (fl)": 0.097954,
+   "p (fluence)": 0.730906
+  },
+  {
+   "index": "p2",
+   "slope %/day": 0.009036,
+   "CI low %/day": -0.00868,
+   "CI high %/day": 0.026752,
+   "p": 0.316648,
+   "slope %/decade of cum. fluence": 0.085075,
+   "CI low (fl)": -0.033501,
+   "CI high (fl)": 0.20365,
+   "p (fluence)": 0.159205
+  }
+ ],
+ "vip": [
+  {
+   "quantity": "Total P",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.06574,
+   "CI low": -0.1591,
+   "CI high": 0.02879,
+   "p": 0.17261
+  },
+  {
+   "quantity": "Panel1 P",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.03786,
+   "CI low": -0.13174,
+   "CI high": 0.05669,
+   "p": 0.43252
+  },
+  {
+   "quantity": "Panel1 V",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.08615,
+   "CI low": -0.17904,
+   "CI high": 0.00826,
+   "p": 0.07365
+  },
+  {
+   "quantity": "Panel1 I",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.02715,
+   "CI low": -0.12119,
+   "CI high": 0.06737,
+   "p": 0.57354
+  },
+  {
+   "quantity": "Panel2 P",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.04895,
+   "CI low": -0.14264,
+   "CI high": 0.04561,
+   "p": 0.31009
+  },
+  {
+   "quantity": "Panel2 V",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.07943,
+   "CI low": -0.17248,
+   "CI high": 0.01503,
+   "p": 0.09921
+  },
+  {
+   "quantity": "Panel2 I",
+   "Spearman \u03c1 vs orbit-min SYM-H": -0.03962,
+   "CI low": -0.13347,
+   "CI high": 0.05494,
+   "p": 0.41143
+  }
+ ],
+ "panels": {
+  "resid_corr": -0.050683080720398795,
+  "resid_p": 0.29323494373651177,
+  "slope_p1_pct_per100nT": -0.10045659628656196,
+  "slope_p2_pct_per100nT": 0.049668444341760466,
+  "diff_ci": [
+   -0.4440664300581539,
+   0.1576393769132545
+  ],
+  "minute_corr": -0.0062986845316705745
+ },
+ "orbit_regimes": [
+  {
+   "quantity": "Total P",
+   "regime": "disturbed orbit",
+   "n orbits": 164,
+   "n quiet": 230,
+   "\u0394 %": 0.116154,
+   "Welch p": 0.257511,
+   "MWU p": 0.196403
+  },
+  {
+   "quantity": "Total P",
+   "regime": "intense storm orbit",
+   "n orbits": 38,
+   "n quiet": 230,
+   "\u0394 %": 0.057739,
+   "Welch p": 0.747538,
+   "MWU p": 0.691741
+  },
+  {
+   "quantity": "Panel1 P",
+   "regime": "disturbed orbit",
+   "n orbits": 164,
+   "n quiet": 230,
+   "\u0394 %": 0.040822,
+   "Welch p": 0.781832,
+   "MWU p": 0.704562
+  },
+  {
+   "quantity": "Panel1 P",
+   "regime": "intense storm orbit",
+   "n orbits": 38,
+   "n quiet": 230,
+   "\u0394 %": 0.089108,
+   "Welch p": 0.757797,
+   "MWU p": 0.878795
+  },
+  {
+   "quantity": "Panel2 P",
+   "regime": "disturbed orbit",
+   "n orbits": 164,
+   "n quiet": 230,
+   "\u0394 %": 0.205658,
+   "Welch p": 0.16667,
+   "MWU p": 0.176664
+  },
+  {
+   "quantity": "Panel2 P",
+   "regime": "intense storm orbit",
+   "n orbits": 38,
+   "n quiet": 230,
+   "\u0394 %": 0.020469,
+   "Welch p": 0.934344,
+   "MWU p": 0.93428
+  }
+ ]
+}
